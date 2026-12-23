@@ -1,0 +1,5 @@
+# Local development ONLY - NEVER commit .dev.vars or real secrets!
+# Copy to .dev.vars for local wrangler dev (minimum 16 characters required):
+RAPIDAPI_PROXY_SECRET=replace-with-local-dev-secret-min-16-chars
+# Optional direct partner keys (comma-separated "label:key", min 16 chars per key):
+# API_KEYS=partner1:replace-with-partner-key-min-16-chars

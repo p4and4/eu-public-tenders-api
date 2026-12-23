@@ -1,0 +1,17 @@
+{
+  "name": "eu-public-tenders-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-cost Cloudflare Worker REST API for EU & DACH public procurement tenders via official EU TED Open Data Search API v3",
+  "type": "module",
+  "author": "p4and4 <p4and4@outlook.de>",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/worker.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

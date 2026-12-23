@@ -1,0 +1,27 @@
+# Cloudflare Worker: EU & DACH Public Tenders API (Official EU TED Open Data)
+name = "eu-public-tenders-api"
+main = "src/index.js"
+compatibility_date = "2026-12-23"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1
+
+# Zero fixed costs: no KV, no D1, no Durable Objects, no paid upstream APIs.
+# In-isolate bounded LRU cache protects upstream during bursts; Cloudflare Edge Cache
+# (caches.default) additionally activates when a custom domain is attached.
+
+[vars]
+# Cache TTLs in seconds
+SEARCH_CACHE_TTL_SECONDS = "900"
+DETAIL_CACHE_TTL_SECONDS = "3600"
+UPSTREAM_TIMEOUT_MS = "8000"
+
+# Secrets (NEVER store in this file):
+# wrangler secret put RAPIDAPI_PROXY_SECRET
+# wrangler secret put API_KEYS   (optional, for direct partner access)
