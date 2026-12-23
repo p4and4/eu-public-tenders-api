@@ -91,6 +91,8 @@ test('GET /v1/health returns strictly {"status":"ok"} without auth or upstream',
   assert.equal(res.headers.get('cache-control'), 'no-store');
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(res.headers.get('x-frame-options'), 'DENY');
+  assert.equal(res.headers.get('strict-transport-security'), 'max-age=31536000; includeSubDomains');
+  assert.equal((res.headers.get('access-control-allow-headers') || '').includes('X-RapidAPI-Proxy-Secret'), false);
   const body = await res.json();
   assert.deepEqual(body, { status: 'ok' });
 });
@@ -156,6 +158,8 @@ test('safeEqual & parseApiKeys unit checks', () => {
 test('HTTP methods, authenticated unknown routes (404), and oversized URL (414)', async () => {
   const opt = await handleRequest(new Request('https://x.test/v1/tenders', { method: 'OPTIONS' }), ENV, {});
   assert.equal(opt.status, 204);
+  assert.equal(opt.headers.get('strict-transport-security'), 'max-age=31536000; includeSubDomains');
+  assert.equal((opt.headers.get('access-control-allow-headers') || '').includes('X-RapidAPI-Proxy-Secret'), false);
 
   const post = await handleRequest(new Request('https://x.test/v1/tenders', { method: 'POST' }), ENV, {});
   assert.equal(post.status, 405);

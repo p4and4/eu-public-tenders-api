@@ -16,7 +16,7 @@ import { UpstreamError, queryTed } from './ted.js';
 const CORS_HEADERS = Object.freeze({
   'access-control-allow-origin': '*',
   'access-control-allow-methods': 'GET, HEAD, OPTIONS',
-  'access-control-allow-headers': 'X-API-Key, X-RapidAPI-Proxy-Secret, X-RapidAPI-Key, X-RapidAPI-Host, Content-Type',
+  'access-control-allow-headers': 'X-API-Key, X-RapidAPI-Key, X-RapidAPI-Host, Content-Type',
   'access-control-max-age': '86400',
   'access-control-expose-headers': 'X-Request-Id, X-Cache',
 });
@@ -25,6 +25,7 @@ const SECURITY_HEADERS = Object.freeze({
   'x-content-type-options': 'nosniff',
   'x-frame-options': 'DENY',
   'referrer-policy': 'no-referrer',
+  'strict-transport-security': 'max-age=31536000; includeSubDomains',
 });
 
 function jsonResponse(status, body, requestId, extra = {}) {
